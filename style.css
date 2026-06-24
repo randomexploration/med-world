@@ -1,0 +1,299 @@
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+:root {
+  --hospital: #e53e3e;
+  --dentist: #3182ce;
+  --pharmacy: #38a169;
+  --bg: #f7fafc;
+  --card: #ffffff;
+  --border: #e2e8f0;
+  --text: #2d3748;
+  --muted: #718096;
+  --radius: 8px;
+}
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+header {
+  background: #2b6cb0;
+  color: #fff;
+  padding: 1.25rem 1.5rem;
+  box-shadow: 0 2px 4px rgba(0,0,0,.15);
+}
+
+header h1 {
+  font-size: 1.5rem;
+  font-weight: 700;
+}
+
+header .subtitle {
+  font-size: 0.875rem;
+  opacity: 0.85;
+  margin-top: 0.2rem;
+}
+
+main {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  padding: 1rem 1.5rem;
+  gap: 1rem;
+  max-width: 1400px;
+  width: 100%;
+  margin: 0 auto;
+}
+
+/* Controls */
+.controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  align-items: center;
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 0.875rem 1rem;
+}
+
+.filter-group {
+  display: flex;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+  flex: 1;
+}
+
+.filter-chip {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.4rem 0.75rem;
+  border: 2px solid var(--border);
+  border-radius: 999px;
+  cursor: pointer;
+  font-size: 0.875rem;
+  font-weight: 500;
+  user-select: none;
+  transition: background 0.15s, border-color 0.15s;
+  background: var(--bg);
+}
+
+.filter-chip input[type="checkbox"] {
+  display: none;
+}
+
+.filter-chip[data-type="hospital"] { border-color: var(--hospital); }
+.filter-chip[data-type="dentist"]  { border-color: var(--dentist); }
+.filter-chip[data-type="pharmacy"] { border-color: var(--pharmacy); }
+
+.filter-chip[data-type="hospital"].active { background: var(--hospital); color: #fff; }
+.filter-chip[data-type="dentist"].active  { background: var(--dentist);  color: #fff; }
+.filter-chip[data-type="pharmacy"].active { background: var(--pharmacy); color: #fff; }
+
+.radius-group {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.875rem;
+}
+
+.radius-group label {
+  color: var(--muted);
+}
+
+select {
+  padding: 0.4rem 0.5rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  font-size: 0.875rem;
+  background: var(--card);
+  cursor: pointer;
+}
+
+button#search-btn {
+  padding: 0.45rem 1.1rem;
+  background: #2b6cb0;
+  color: #fff;
+  border: none;
+  border-radius: var(--radius);
+  font-size: 0.875rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.15s;
+}
+
+button#search-btn:hover { background: #2c5282; }
+button#search-btn:disabled { background: #a0aec0; cursor: not-allowed; }
+
+/* Status */
+.status {
+  padding: 0.75rem 1rem;
+  border-radius: var(--radius);
+  font-size: 0.875rem;
+  font-weight: 500;
+}
+
+.status.info    { background: #ebf8ff; border: 1px solid #bee3f8; color: #2b6cb0; }
+.status.error   { background: #fff5f5; border: 1px solid #fed7d7; color: #c53030; }
+.status.success { background: #f0fff4; border: 1px solid #c6f6d5; color: #276749; }
+.status.hidden  { display: none; }
+
+/* Content layout */
+.content {
+  display: grid;
+  grid-template-columns: 1fr 360px;
+  gap: 1rem;
+  flex: 1;
+  min-height: 500px;
+}
+
+#map {
+  border-radius: var(--radius);
+  border: 1px solid var(--border);
+  min-height: 500px;
+  z-index: 0;
+}
+
+/* Results panel */
+#results {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.results-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.75rem 1rem;
+  border-bottom: 1px solid var(--border);
+}
+
+.results-header h2 {
+  font-size: 1rem;
+  font-weight: 600;
+}
+
+#results-count {
+  font-size: 0.8rem;
+  color: var(--muted);
+}
+
+#results-list {
+  list-style: none;
+  overflow-y: auto;
+  flex: 1;
+}
+
+#results-list .placeholder {
+  padding: 2rem 1rem;
+  text-align: center;
+  color: var(--muted);
+  font-size: 0.875rem;
+}
+
+.result-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.75rem;
+  padding: 0.75rem 1rem;
+  border-bottom: 1px solid var(--border);
+  cursor: pointer;
+  transition: background 0.1s;
+}
+
+.result-item:hover { background: var(--bg); }
+.result-item:last-child { border-bottom: none; }
+
+.result-icon {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.1rem;
+  flex-shrink: 0;
+}
+
+.result-icon.hospital { background: #fff5f5; }
+.result-icon.dentist  { background: #ebf8ff; }
+.result-icon.pharmacy { background: #f0fff4; }
+
+.result-info {
+  flex: 1;
+  min-width: 0;
+}
+
+.result-name {
+  font-size: 0.875rem;
+  font-weight: 600;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.result-meta {
+  font-size: 0.775rem;
+  color: var(--muted);
+  margin-top: 0.15rem;
+}
+
+.result-distance {
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--muted);
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+/* Leaflet popup tweaks */
+.leaflet-popup-content-wrapper {
+  border-radius: var(--radius);
+  box-shadow: 0 4px 12px rgba(0,0,0,.15);
+}
+
+.popup-title {
+  font-weight: 700;
+  font-size: 0.9rem;
+}
+
+.popup-type {
+  font-size: 0.75rem;
+  text-transform: capitalize;
+  margin-top: 0.2rem;
+  color: var(--muted);
+}
+
+.popup-address {
+  font-size: 0.8rem;
+  margin-top: 0.3rem;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .content {
+    grid-template-columns: 1fr;
+  }
+
+  #map {
+    min-height: 300px;
+  }
+
+  #results {
+    max-height: 400px;
+  }
+}
